@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="uk" data-hosting="pages">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d110f">
+  <meta name="description" content="Тривимірна більярдна для 2–6 гравців із фізикою удару, обертанням і кімнатами за кодом.">
+  <title>BAIZE · Більярдний клуб</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cue" viewBox="0 0 24 24"><path d="m4 20 15-15m-2-2 4 4M3 17l4 4m0-7 3 3"/><circle cx="18" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path d="M15.5 21v-2.5a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3V21m17 0v-2.5a3 3 0 0 0-2.5-3m-3-12a3.5 3.5 0 0 1 0 7"/><circle cx="9.5" cy="7" r="3.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20v-1.5a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4V20"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="m11 5-5 4H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.3a2.3 2.3 0 1 1 3.6 1.9c-1 .7-1.4 1.1-1.4 2.1m0 3.2h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m9.3 3-.6 2.6-2 .9L4.4 5l-2 3.4 1.9 1.8v2.5L2.4 15l2 3.4 2.4-.8 2 .9.5 2.5h4l.6-2.5 2-.9 2.5.8 2-3.4-1.9-2.3v-2.5l1.9-1.8-2-3.4-2.4 1.5-2-.9-.7-2.6Z" transform="translate(.5 0)"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 3.5v6"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 1 2.4 5.9m-2.4-1V12h5m3.5-5v5l3 2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 7-2 2a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0m4 4a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 1 0-5-5l-2 2" transform="translate(1 0) scale(.91)"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M3.5 8.5H7m10 0h3.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3m-3.5 4v3"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 6.7-1.5M12 14v3"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="2.7" y="5.5" width="18.6" height="13" rx="2.5"/><path d="M6 8.5h.01m6-.25h.01m5.99.25h.01m-12 7h.01m6 .25h.01m5.99-.25h.01"/><circle cx="9" cy="12" r="1.15"/><circle cx="15" cy="12" r="1.15"/></symbol>
+    <symbol id="i-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.2" ry="8" transform="rotate(36 12 12)"/><circle cx="13.8" cy="10.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 3.2 4 6.9m3.3-4.7-4 6.9m7.6-.6h-8m.1 9-4-6.9m-3.3 4.7 4-6.9m-7.6.6h8"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10v6.4a5 5 0 0 1-10 0zm0 2H3v2.2a4 4 0 0 0 4.1 4M17 5.5h4v2.2a4 4 0 0 1-4.1 4M12 15v4.1m-4.5 1.4h9M9.5 8.5h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.6 6v4.9c0 5.2 3.1 8.1 7.4 10.1 4.3-2 7.4-4.9 7.4-10.1V6zM9 12h6"/><path d="M12 8.5v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-exit-full" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="BAIZE, більярдний клуб">
+        <span class="brand-mark" aria-hidden="true"><span>8</span></span>
+        <span class="brand-name">BAIZE<small>БІЛЬЯРДНИЙ КЛУБ</small></span>
+      </a>
+      <nav class="navigation" aria-label="Навігація">
+        <a href="#play" class="nav-active" aria-current="page">Стіл</a>
+        <button data-dialog="rules">Правила</button>
+      </nav>
+      <div class="header-actions">
+        <button class="toolbar-button profile-button" id="profile" aria-label="Акаунт"><svg><use href="#i-user"/></svg><span id="profile-label">Увійти</span></button>
+        <span class="action-divider"></span>
+        <button class="toolbar-button" id="sound" type="button" aria-pressed="true"><svg><use href="#i-sound"/></svg><span>Звук</span></button>
+        <span class="action-divider"></span>
+        <button class="icon-button" data-dialog="settings" type="button" aria-label="Налаштування" title="Налаштування"><svg><use href="#i-settings"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="play" class="shell">
+    <section class="intro" aria-labelledby="heading">
+      <div>
+        <p class="eyebrow"><span></span> БІЛЬЯРДНА АРЕНА</p>
+        <h1 id="heading">Клубний пул</h1>
+        <p class="intro-copy" id="mode-description">Клубний матч для трьох гравців на очки.</p>
+      </div>
+      <div class="mode-actions">
+        <span class="mode-label" id="mode-label"><span class="status-dot"></span><span id="mode-text">Локальна гра</span></span>
+        <button class="button button-outline" id="local-mode" data-dialog="local" aria-label="Вибрати кількість гравців"><svg><use href="#i-people"/></svg><span id="local-mode-label">3 гравці</span></button>
+        <button class="button button-gold" id="online"><svg><use href="#i-people"/></svg><span id="online-label">Грати онлайн</span></button>
+      </div>
+    </section>
+    <div class="game-grid" id="game-stage">
+      <section class="game-board" id="game-board" aria-label="Більярдний стіл">
+        <div class="scoreboard" id="scoreboard" aria-label="Гравці й рахунок"></div>
+        <template id="player-card"><div class="player"><span class="avatar"><svg><use href="#i-user"/></svg></span><div class="player-info"><strong></strong><span></span><div class="player-balls"></div></div><span class="player-score"></span></div></template>
+        <div class="arena" id="arena">
+          <div class="camera-switch" id="camera-switch" role="group" aria-label="Камера" hidden>
+            <svg><use href="#i-camera"/></svg>
+            <button data-camera="perspective" aria-pressed="true"><svg><use href="#i-camera"/></svg>3D</button>
+            <button data-camera="top" aria-pressed="false"><svg><use href="#i-table"/></svg>Зверху</button>
+            <button data-camera="cue" aria-pressed="false"><svg><use href="#i-target"/></svg>Від кия</button>
+            <button data-camera="club" aria-pressed="false"><svg><use href="#i-aperture"/></svg>Клуб</button>
+          </div>
+          <button class="aim-lock" id="aim-lock" type="button" aria-pressed="false" aria-label="Зафіксувати приціл" title="Зафіксувати приціл (A)"><svg><use href="#i-unlock"/></svg><span id="aim-lock-label">Приціл</span></button>
+          <canvas id="table" tabindex="0" aria-label="Стіл для пулу. Стрілки вліво та вправо змінюють напрямок кия, пробіл виконує удар."></canvas>
+          <div class="table-overlay" id="win-panel" role="region" aria-labelledby="win-title" hidden>
+            <div class="result-particles" id="result-particles" aria-hidden="true"></div>
+            <div class="result-card">
+              <span class="win-medallion" aria-hidden="true"><svg><use id="result-icon" href="#i-trophy"/></svg></span>
+              <h2 id="win-title"></h2><p id="win-reason"></p>
+              <ol id="result-standings" aria-label="Підсумковий рахунок"></ol>
+              <button class="button button-gold" id="rematch"><svg><use href="#i-reset"/></svg> Зіграти ще</button>
+            </div>
+          </div>
+        </div>
+        <div class="board-footer">
+          <div class="turn-status" aria-live="polite"><span id="turn-dot" class="status-dot"></span><span id="turn-text">Хід гравця 1</span><span class="turn-detail" id="turn-detail">Розбій</span></div>
+          <div class="board-actions">
+            <button class="icon-button" data-dialog="equipment" aria-label="Спорядження" title="Кий і стіл"><svg><use href="#i-table"/></svg></button>
+            <button class="icon-button" id="fullscreen" aria-label="На весь екран" title="На весь екран"><svg><use href="#i-full"/></svg></button>
+            <button class="icon-button" id="restart" aria-label="Нова партія" title="Нова партія"><svg><use href="#i-reset"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <aside class="shot-panel" aria-labelledby="shot-heading">
+        <div class="panel-heading"><span class="panel-icon"><svg><use href="#i-cue"/></svg></span><h2 id="shot-heading">Кий та удар</h2><button class="icon-button panel-fullscreen" id="exit-fullscreen" aria-label="Вийти з повноекранного режиму" title="Вийти з повноекранного режиму"><svg><use href="#i-exit-full"/></svg></button></div>
+        <button class="equipment-selector" type="button" data-dialog="equipment"><span class="equipment-current"><span class="equipment-chip" id="table-chip" aria-hidden="true"></span><span id="equipment-summary">Клен · Клубний</span></span><span class="equipment-change">Змінити</span></button>
+        <div class="power-control">
+          <label for="power"><svg><use href="#i-bolt"/></svg> Сила удару</label><output id="power-value" for="power">85<span>%</span></output>
+          <div class="power-slider"><div class="power-bar" aria-hidden="true"></div><input id="power" type="range" min="5" max="100" value="85" aria-label="Сила удару"></div>
+          <div class="power-ends" aria-hidden="true"><span>Слабкий</span><span>Сильний</span></div>
+        </div>
+        <div class="spin-control">
+          <div class="spin-heading"><label for="spin"><svg><use href="#i-spin"/></svg> Закрут</label><button class="text-button" id="spin-reset" type="button">Скинути</button></div>
+          <div class="spin-field"><span class="spin-line"></span><button id="spin" type="button" aria-label="Точка удару на битку. Використовуйте стрілки для зміни обертання."><span class="spin-cross"></span><span class="spin-pointer"></span></button><span class="spin-line"></span></div>
+          <p id="spin-caption">Торкніться битка, щоб задати обертання</p>
+        </div>
+        <div class="pocket-control" id="pocket-control" hidden><label for="pocket">Луза для вісімки</label><select id="pocket"><option value="">Виберіть лузу</option></select></div>
+        <div class="shoot-control">
+          <button class="button button-gold shoot-button" id="shoot"><svg><use href="#i-target"/></svg><span>Вдарити</span></button>
+          <p class="shortcut"><kbd>Пробіл</kbd> <span>для удару</span></p>
+        </div>
+      </aside>
+      <dialog id="equipment-dialog" aria-labelledby="equipment-title">
+        <div class="dialog-heading"><h2 id="equipment-title">Спорядження</h2><button class="icon-button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+        <section class="equipment-group" aria-labelledby="table-finishes"><h3 id="table-finishes"><svg><use href="#i-table"/></svg> Більярдний стіл</h3><div class="equipment-choices" id="table-choices"></div></section>
+        <section class="equipment-group" aria-labelledby="cue-finishes"><h3 id="cue-finishes"><svg><use href="#i-cue"/></svg> Кий</h3><div class="equipment-choices cue-choices" id="cue-choices"></div></section>
+        <template id="equipment-choice"><button class="equipment-card" type="button" aria-pressed="false"><span class="equipment-sample"></span><span class="equipment-card-copy"><strong></strong><small></small></span><svg class="equipment-check"><use href="#i-check"/></svg></button></template>
+      </dialog>
+      <div id="toast" role="status" hidden></div>
+    </div>
+    <section class="quickbar" aria-label="Керування та історія">
+      <div class="quick-hint"><svg><use href="#i-mouse"/></svg><span><strong>Прицілювання</strong> Клацніть по столу, щоб зафіксувати напрямок</span></div>
+      <div class="quick-hint keyboard-hint"><kbd>←</kbd><kbd>→</kbd><span>Точне наведення</span></div>
+      <button class="toolbar-button history-button" data-dialog="history"><svg><use href="#i-log"/></svg><span>Історія гри</span></button>
+    </section>
+    <footer class="site-footer"><span>BAIZE</span><button class="toolbar-button" data-dialog="rules"><svg><use href="#i-help"/></svg> Як грати</button></footer>
+  </main>
+  <dialog id="online-dialog" aria-labelledby="online-title">
+    <div class="dialog-heading"><h2 id="online-title">Онлайн-гра</h2><button class="icon-button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+    <div id="room-form">
+      <p>Створіть кімнату для друзів або введіть код запрошення.</p>
+      <label class="field-label" for="room-capacity">Місць за столом</label>
+      <select id="room-capacity"><option value="2">2 · Вісімка</option><option value="3" selected>3 · Клубний матч</option><option value="4">4 · Клубний матч</option><option value="5">5 · Клубний матч</option><option value="6">6 · Клубний матч</option></select>
+      <button class="button button-gold dialog-wide" id="create-room"><svg><use href="#i-people"/></svg> Створити кімнату</button>
+      <form id="join-form" class="join-form">
+        <label for="room-code">Код кімнати</label>
+        <div><input id="room-code" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false" required pattern="[A-Za-z2-9]{6}"><button class="button button-outline" type="submit">Приєднатися</button></div>
+      </form>
+    </div>
+    <div id="room-details" hidden>
+      <p id="room-status"></p>
+      <div class="invite"><strong id="invite-code"></strong><button class="icon-button" id="copy-code" aria-label="Скопіювати код" title="Скопіювати код"><svg><use href="#i-copy"/></svg></button></div>
+      <button class="button button-gold dialog-wide" id="copy-link"><svg><use href="#i-link"/></svg> Скопіювати запрошення</button>
+      <button class="text-button leave-button" id="leave-room">Повернутися до локальної гри</button>
+    </div>
+    <p class="dialog-feedback" id="online-feedback" aria-live="polite"></p>
+  </dialog>
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <div class="dialog-heading"><h2 id="rules-title">Правила гри</h2><button class="icon-button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+    <p class="rules-points"><strong>Клубний матч · 3–6 гравців.</strong> За кожну легально забиту кулю дається одне очко. Після влучання ваш хід триває. Після промаху хід переходить по колу, після фолу наступний гравець ставить биток з руки. За рівного рахунку лідери грають вирішальну кулю.</p>
+    <h3 class="dialog-subheading">Вісімка · 2 гравці</h3>
+    <ol class="rules-list">
+      <li><strong>Розбій.</strong> Забийте кулю або спрямуйте щонайменше чотири прицільні кулі до бортів. Вісімка, забита на розбої, повертається на стіл.</li>
+      <li><strong>Вибір групи.</strong> Після розбою стіл залишається відкритим. Перша куля, забита без фолу, визначає вашу групу: суцільні чи смугасті.</li>
+      <li><strong>Хід.</strong> Спершу влучіть у кулю своєї групи. Якщо нічого не забито, після контакту хоча б одна куля має торкнутися борту. Поки ви забиваєте свої кулі без фолу, хід за вами.</li>
+      <li><strong>Фол.</strong> Суперник отримує биток з руки. Після фолу на розбої биток ставлять за лінією дому.</li>
+      <li><strong>Вісімка.</strong> Спершу забийте всі кулі своєї групи. Потім замовте лузу й забийте вісімку без фолу. Вісімка, забита завчасно або в іншу лузу, приносить перемогу супернику.</li>
+    </ol>
+  </dialog>
+  <dialog id="local-dialog" aria-labelledby="local-title">
+    <div class="dialog-heading"><h2 id="local-title">Гравці за столом</h2><button class="icon-button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+    <p>Грайте по черзі на одному пристрої. Зміна кількості гравців почне нову партію.</p>
+    <form id="local-form">
+      <label class="field-label" for="local-capacity">Кількість гравців</label>
+      <select id="local-capacity"><option value="2">2 · Вісімка</option><option value="3" selected>3 · Клубний матч</option><option value="4">4 · Клубний матч</option><option value="5">5 · Клубний матч</option><option value="6">6 · Клубний матч</option></select>
+      <button type="submit" class="button button-gold dialog-wide">Почати партію</button>
+    </form>
+  </dialog>
+  <dialog id="profile-dialog" aria-labelledby="profile-title">
+    <div class="dialog-heading"><h2 id="profile-title">Акаунт BAIZE</h2><button class="icon-button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+    <div id="account-panel" hidden><strong id="account-name"></strong><p id="account-user"></p><button class="button button-outline dialog-wide" id="logout">Вийти з акаунта</button></div>
+    <div id="auth-panel">
+      <div class="auth-tabs" aria-label="Режим акаунта"><button class="button button-outline" data-auth="login" aria-pressed="true">Увійти</button><button class="button button-outline" data-auth="register" aria-pressed="false">Реєстрація</button></div>
+      <form id="auth-form">
+        <div id="auth-name-field" hidden><label class="field-label" for="auth-name">Ім’я за столом</label><input id="auth-name" minlength="2" maxlength="24" autocomplete="nickname"></div>
+        <label class="field-label" for="auth-user">Ім’я входу</label><input id="auth-user" minlength="3" maxlength="24" autocomplete="username" required autocapitalize="none" spellcheck="false">
+        <label class="field-label" for="auth-password">Пароль</label><input id="auth-password" type="password" minlength="8" maxlength="160" autocomplete="current-password" required>
+        <button class="button button-gold dialog-wide" id="auth-submit">Увійти</button>
+      </form>
+    </div>
+    <p class="dialog-feedback" id="auth-feedback" aria-live="polite"></p>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><h2 id="settings-title">Налаштування</h2><button class="icon-button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+    <label class="switch-row"><span>Лінія прицілювання</span><input type="checkbox" id="guide" checked></label>
+    <label class="switch-row"><span>Звук ударів</span><input type="checkbox" id="sound-setting" checked></label>
+  </dialog>
+  <dialog id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-heading"><h2 id="history-title">Історія гри</h2><button class="icon-button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+    <p id="no-history">Першого удару ще не було.</p>
+    <ol id="history-list" class="history-list"></ol>
+  </dialog>
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <div class="dialog-heading"><h2 id="restart-title">Почати нову партію?</h2><button class="icon-button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+    <p>Кулі повернуться у вихідне положення.</p>
+    <div class="dialog-actions"><button class="button button-outline" data-close>Скасувати</button><button class="button button-gold" id="confirm-restart">Нова партія</button></div>
+  </dialog>
+</body>
+</html>
